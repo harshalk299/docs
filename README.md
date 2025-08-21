@@ -1,3 +1,38 @@
+TripMate API
+============
+
+Smart travel assistant API built with Node.js, Express, SQLite, and OpenAI.
+
+Features
+--------
+- Authentication (register, login) with JWT
+- Trip storage (trips, hotels, tours, itinerary items)
+- AI travel assistant endpoint powered by OpenAI
+- Interactive API docs at /api/docs (Swagger UI)
+
+Quickstart
+----------
+1. Requirements: Node.js >= 18
+2. Install:
+   - npm install
+3. Environment (create .env):
+   - PORT=3000
+   - JWT_SECRET=change-me
+   - OPENAI_API_KEY=sk-...
+   - CLIENT_ORIGIN=*
+4. Dev:
+   - npm run dev
+5. Visit:
+   - Health: http://localhost:3000/health
+   - Docs: http://localhost:3000/api/docs
+
+Docs
+----
+- See API.md for endpoint reference
+- See USAGE.md for setup and usage instructions
+- See EXAMPLES.md for example requests
+- See ARCHITECTURE.md for design overview
+
 # Mintlify Starter Kit
 
 Use the starter kit to get your docs deployed and ready to customize.
