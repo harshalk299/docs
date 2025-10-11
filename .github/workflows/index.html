@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TripMate — Find & Book Your Next Trip</title>
+  <!-- Tailwind CDN for quick styling (good for prototypes) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="TripMate — search, compare and book flights, hotels and experiences." />
+  <style>
+    /* Small custom tweaks */
+    .glass { background: rgba(255,255,255,0.65); backdrop-filter: blur(6px); }
+    .card-shadow { box-shadow: 0 6px 18px rgba(20,24,32,0.08); }
+    .hidden-on-mobile { display:block; }
+    @media (max-width:640px){ .hidden-on-mobile{ display:none; } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <header class="bg-white/60 sticky top-0 backdrop-blur-sm border-b z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a class="flex items-center gap-3" href="#">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <path d="M2 12C2 7.03 6.03 3 11 3s9 4.03 9 9-4.03 9-9 9S2 16.97 2 12z" stroke="#0f172a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 7v6l4 2" stroke="#0f172a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="font-semibold text-lg">TripMate</span>
+        </a>
+        <nav class="hidden sm:flex items-center gap-6 text-sm text-slate-600">
+          <a class="hover:text-slate-900" href="#">Flights</a>
+          <a class="hover:text-slate-900" href="#">Hotels</a>
+          <a class="hover:text-slate-900" href="#">Experiences</a>
+          <a class="hover:text-slate-900" href="#">About</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <button id="loginBtn" class="px-3 py-1.5 border rounded-md text-sm">Log in</button>
+          <button id="signupBtn" class="bg-sky-600 text-white px-3 py-1.5 rounded-md text-sm">Sign up</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- HERO -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+      <div class="md:col-span-2">
+        <div class="bg-gradient-to-r from-sky-600 to-indigo-600 text-white p-8 rounded-2xl card-shadow">
+          <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight">Plan your perfect trip — fast.</h1>
+          <p class="mt-3 opacity-90">Search flights, compare hotels, and discover experiences curated for you.</p>
+
+          <!-- Quick search form -->
+          <form id="searchForm" class="mt-6 grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input required name="from" placeholder="From (city, airport)" class="p-3 rounded-md text-slate-800" />
+            <input required name="to" placeholder="To (city, airport)" class="p-3 rounded-md text-slate-800" />
+            <input required name="date" type="date" class="p-3 rounded-md text-slate-800" />
+            <button type="submit" class="bg-white text-sky-700 rounded-md px-4 py-2 font-semibold">Search</button>
+          </form>
+
+          <div class="mt-4 text-sm opacity-90">Tip: try "Delhi" → "Goa" for a weekend escape.</div>
+        </div>
+
+        <!-- Search results (populated by JS) -->
+        <div id="results" class="mt-6 grid gap-4"></div>
+      </div>
+
+      <!-- Sidebar: Trip summary / saved items -->
+      <aside class="space-y-4">
+        <div class="glass p-4 rounded-xl card-shadow">
+          <h3 class="font-semibold">Your trip</h3>
+          <p id="tripSummary" class="mt-2 text-sm text-slate-700">No trip selected. Use the search above to find flights and hotels.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-white card-shadow">
+          <h3 class="font-semibold">Saved</h3>
+          <ul id="savedList" class="mt-3 text-sm space-y-2 text-slate-700">
+            <li class="opacity-60">No saved items yet</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-xl bg-white card-shadow hidden-on-mobile">
+          <h3 class="font-semibold">Why TripMate?</h3>
+          <ol class="mt-2 text-sm space-y-1 text-slate-700">
+            <li>• Fast search across providers</li>
+            <li>• Curated local experiences</li>
+            <li>• Secure bookings & support</li>
+          </ol>
+        </div>
+      </aside>
+    </section>
+
+    <!-- sample sections: destinations carousel + small cards -->
+    <section class="mt-12">
+      <h2 class="text-xl font-semibold mb-4">Popular Destinations</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <article class="p-3 rounded-lg card-shadow bg-white">
+          <h4 class="font-medium">Goa</h4>
+          <p class="text-sm mt-1">Beaches, nightlife & seafood.</p>
+        </article>
+        <article class="p-3 rounded-lg card-shadow bg-white">
+          <h4 class="font-medium">Shimla</h4>
+          <p class="text-sm mt-1">Hills, walks & cozy stays.</p>
+        </article>
+        <article class="p-3 rounded-lg card-shadow bg-white">
+          <h4 class="font-medium">Bengaluru</h4>
+          <p class="text-sm mt-1">Tech, cafes & gardens.</p>
+        </article>
+        <article class="p-3 rounded-lg card-shadow bg-white">
+          <h4 class="font-medium">Jaipur</h4>
+          <p class="text-sm mt-1">Palaces, crafts & history.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- small footer CTA -->
+    <section class="mt-10 text-center">
+      <div class="inline-flex items-center gap-4 bg-white p-4 rounded-2xl card-shadow">
+        <div>
+          <strong>Ready to start?</strong>
+          <div class="text-sm text-slate-600">Search flights or hotels and save your favourites.</div>
+        </div>
+        <button class="ml-4 bg-sky-600 text-white px-4 py-2 rounded-md" onclick="document.getElementById('searchForm').scrollIntoView({behavior:'smooth'})">Search now</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t bg-white/50 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm text-slate-600">
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div>© <span id="year"></span> TripMate — Built with ❤️</div>
+        <div class="space-x-4">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal skeleton for booking details -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40">
+    <div class="bg-white rounded-2xl p-6 max-w-lg w-full">
+      <div class="flex justify-between items-center">
+        <h3 class="text-lg font-semibold">Booking</h3>
+        <button onclick="closeModal()" aria-label="Close">✕</button>
+      </div>
+      <div id="modalBody" class="mt-4 text-sm text-slate-700">Loading…</div>
+      <div class="mt-6 flex justify-end gap-3">
+        <button onclick="closeModal()" class="px-3 py-2 rounded-md border">Close</button>
+        <button id="confirmBtn" class="px-4 py-2 rounded-md bg-sky-600 text-white">Confirm booking</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Small client-side demo logic (no external APIs) — replace with real API calls.
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const resultsEl = document.getElementById('results');
+    const savedListEl = document.getElementById('savedList');
+    const tripSummaryEl = document.getElementById('tripSummary');
+
+    // seed example data generator
+    function fakeSearch(from, to, date){
+      const carriers = ['AirSwift','IndiFly','JetLocal','Nimbus Air'];
+      const results = [];
+      for(let i=0;i<4;i++){
+        const depart = new Date(date);
+        depart.setHours(6 + i*2, Math.floor(Math.random()*60));
+        const duration = 1 + i; // hours
+        const price = 2500 + i*1500 + Math.floor(Math.random()*800);
+        results.push({
+          id: 'f'+i+'-'+Date.now(),
+          carrier: carriers[i%carriers.length],
+          from, to, date: depart.toISOString(), duration, price
+        });
+      }
+      return results;
+    }
+
+    function renderResults(list){
+      resultsEl.innerHTML = '';
+      if(!list.length){
+        resultsEl.innerHTML = '<div class="p-4 bg-white rounded-lg card-shadow">No results found.</div>';
+        return;
+      }
+      list.forEach(r => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-lg bg-white card-shadow flex justify-between items-center';
+        card.innerHTML = `
+          <div>
+            <div class="font-medium">${r.carrier} — ${formatDate(r.date)}</div>
+            <div class="text-sm text-slate-600">${r.from} → ${r.to} • ${r.duration}h</div>
+          </div>
+          <div class="text-right">
+            <div class="text-lg font-semibold">₹ ${r.price}</div>
+            <div class="mt-2 flex gap-2 justify-end">
+              <button class="px-3 py-1.5 border rounded-md" onclick='saveItem(${JSON.stringify(r).replaceAll("'","&#39;")})'>Save</button>
+              <button class="px-3 py-1.5 bg-sky-600 text-white rounded-md" onclick='openModal(${JSON.stringify(r).replaceAll("'","&#39;")})'>Book</button>
+            </div>
+          </div>
+        `;
+        resultsEl.appendChild(card);
+      });
+    }
+
+    function formatDate(iso){
+      const d = new Date(iso);
+      return d.toLocaleString(undefined, {dateStyle:'medium', timeStyle:'short'});
+    }
+
+    // Search form handler
+    document.getElementById('searchForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const from = fd.get('from').trim();
+      const to = fd.get('to').trim();
+      const date = fd.get('date');
+      if(!from || !to || !date) return alert('Please fill all fields');
+      const results = fakeSearch(from, to, date);
+      renderResults(results);
+      tripSummaryEl.textContent = `${from} → ${to} • ${new Date(date).toLocaleDateString()}`;
+    });
+
+    // Modal controls
+    function openModal(item){
+      document.getElementById('modal').classList.remove('hidden');
+      document.getElementById('modal').classList.add('flex');
+      document.getElementById('modalBody').innerHTML = `
+        <div class="text-sm">
+          <div><strong>${item.carrier}</strong></div>
+          <div class="mt-2">${item.from} → ${item.to}</div>
+          <div class="mt-1">When: ${formatDate(item.date)}</div>
+          <div class="mt-2">Price: ₹ ${item.price}</div>
+        </div>
+      `;
+      document.getElementById('confirmBtn').onclick = () => {
+        alert('Booking confirmed — demo only.');
+        closeModal();
+      };
+    }
+    function closeModal(){
+      document.getElementById('modal').classList.add('hidden');
+      document.getElementById('modal').classList.remove('flex');
+    }
+
+    // Save to localStorage
+    function saveItem(item){
+      const saves = JSON.parse(localStorage.getItem('tripmate_saves')||'[]');
+      if(saves.find(s=>s.id===item.id)) return alert('Already saved');
+      saves.push(item);
+      localStorage.setItem('tripmate_saves', JSON.stringify(saves));
+      renderSaved();
+    }
+    function renderSaved(){
+      const saves = JSON.parse(localStorage.getItem('tripmate_saves')||'[]');
+      if(!saves.length){
+        savedListEl.innerHTML = '<li class="opacity-60">No saved items yet</li>';
+        return;
+      }
+      savedListEl.innerHTML = '';
+      saves.forEach(s => {
+        const li = document.createElement('li');
+        li.className = 'flex justify-between items-center gap-2';
+        li.innerHTML = `
+          <div class="truncate">${s.carrier} ${s.from}→${s.to} • ₹${s.price}</div>
+          <button class="text-xs px-2 py-1 border rounded-md" onclick='removeSave("${s.id}")'>Remove</button>
+        `;
+        savedListEl.appendChild(li);
+      });
+    }
+    function removeSave(id){
+      let saves = JSON.parse(localStorage.getItem('tripmate_saves')||'[]');
+      saves = saves.filter(s=>s.id!==id);
+      localStorage.setItem('tripmate_saves', JSON.stringify(saves));
+      renderSaved();
+    }
+
+    // run once
+    renderSaved();
+
+    // Small keyboard shortcut: press "/" to focus search
+    document.addEventListener('keydown', e => {
+      if(e.key === '/'){
+        e.preventDefault();
+        document.querySelector('input[name=from]').focus();
+      }
+    });
+
+    // Expose functions globally for in-template onclicks
+    window.openModal = openModal;
+    window.closeModal = closeModal;
+    window.saveItem = saveItem;
+    window.removeSave = removeSave;
+  </script>
+</body>
+</html>
