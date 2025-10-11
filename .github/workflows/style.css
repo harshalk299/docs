@@ -1,0 +1,182 @@
+/* ============================================================
+ ✈️ TripMate - Flight Fare Predictor Stylesheet
+ Author: Kandekar Harshal
+ Description: Light/Dark theme + clean UI
+============================================================ */
+
+/* ==================== Global ==================== */
+body.light-theme {
+  background: linear-gradient(to bottom right, #eef5ff, #ffffff);
+  color: #333;
+  transition: background 0.3s, color 0.3s;
+}
+
+body.dark-theme {
+  background: #1e1e1e;
+  color: #ddd;
+  transition: background 0.3s, color 0.3s;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ==================== Header ==================== */
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: #007bff;
+  font-weight: 700;
+}
+
+header p {
+  font-size: 1rem;
+  color: #666;
+}
+
+body.dark-theme header p {
+  color: #aaa;
+}
+
+#theme-toggle {
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+/* ==================== Lottie Animation ==================== */
+#planeAnim {
+  height: 200px;
+  margin: 0 auto 2rem auto;
+}
+
+/* ==================== Form Section ==================== */
+.form-section {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  transition: all 0.3s;
+}
+
+body.dark-theme .form-section {
+  background: #2c2c2c;
+}
+
+.form-section:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+label {
+  font-weight: 600;
+  margin-top: 10px;
+  display: block;
+}
+
+input[type="date"],
+input[type="time"],
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, background 0.3s, color 0.3s;
+}
+
+body.dark-theme input,
+body.dark-theme select {
+  border-color: #555;
+  background: #3c3c3c;
+  color: #ddd;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+/* ==================== Buttons ==================== */
+button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+/* ==================== Result Box ==================== */
+#fare {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #28a745;
+  margin-top: 1.5rem;
+  display: none;
+}
+
+/* ==================== Dashboard Chart ==================== */
+#chart {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  margin-top: 30px;
+}
+
+body.dark-theme #chart {
+  background: #2c2c2c;
+}
+
+/* ==================== Footer ==================== */
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+  color: #777;
+}
+
+body.dark-theme footer {
+  color: #aaa;
+}
+
+footer a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .form-section {
+    padding: 1.5rem;
+  }
+}
