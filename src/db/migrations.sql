@@ -1,0 +1,51 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS users (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	email TEXT UNIQUE NOT NULL,
+	password_hash TEXT NOT NULL,
+	created_at TEXT DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS trips (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	user_id INTEGER NOT NULL,
+	title TEXT NOT NULL,
+	start_date TEXT,
+	end_date TEXT,
+	description TEXT,
+	created_at TEXT DEFAULT (datetime('now')),
+	FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS hotels (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	trip_id INTEGER NOT NULL,
+	name TEXT NOT NULL,
+	check_in TEXT,
+	check_out TEXT,
+	address TEXT,
+	notes TEXT,
+	FOREIGN KEY (trip_id) REFERENCES trips(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS tours (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	trip_id INTEGER NOT NULL,
+	name TEXT NOT NULL,
+	date TEXT,
+	operator TEXT,
+	notes TEXT,
+	FOREIGN KEY (trip_id) REFERENCES trips(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS itinerary_items (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	trip_id INTEGER NOT NULL,
+	day INTEGER NOT NULL,
+	time TEXT,
+	title TEXT NOT NULL,
+	details TEXT,
+	FOREIGN KEY (trip_id) REFERENCES trips(id) ON DELETE CASCADE
+);
+
